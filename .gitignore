@@ -1,0 +1,39 @@
+node_modules/
+dist/
+.local/
+.cache/
+.env*
+!.env.example
+*.log
+test-results/
+
+# Local workbench data and credentials.
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.key
+*.pem
+*.p12
+*.pfx
+/.aws/
+/.agents/
+/.codex/
+
+# Personal implementation journals and real-provider acceptance records.
+# Keep these local; public documentation must not link to them.
+docs/acceptance.md
+docs/implementation-plan.md
+docs/progress.md
+docs/phase*-*.md
+docs/cloud-director-execution.md
+docs/cache-deepseek-*.md
+docs/deepseek-provider-switch.md
+docs/cloud-tts-setup.md
+docs/source-startup-acceptance.md
+docs/source-startup-design.md
+docs/superpowers/
+docs/roadmap/2026-10-22-core-upgrade.md

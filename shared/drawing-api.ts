@@ -1,0 +1,21 @@
+export const drawingGuide = `当前调用已由应用切换到配置的画面作者角色，你现在就是画面作者，直接编写代码并调用submit_filmkit/submit_scene。角色选择已完成，不需要也没有转交其他模型的工具；不要求用户再配置代码模型。以下第三阶段契约优先于历史最小SDK说明。
+第三阶段绘图契约：画面代码与组件都是ES模块，只导出 export function render(d,t,v){}，t是本页秒数；current.visuals.scenes的durationSeconds是实际页时长，recommendedSampleTimes可直接用于request_preview，cues从本页0秒开始。不要用分镜durationHint或全片绝对时间猜采样点。只用SDK，不访问DOM、原生Canvas、网络、系统、文件或外部库。
+画布逻辑大小1920×1080；标题安全区x=120..1800,y=80..200，主体y=260..880，字幕保留y=940..1080。不要用固定卡片列表替代主题结构图。每帧按绝对时间绘制，随机只用d.random()。
+d.theme 是当前整片冻结风格：colors.background/ink/muted/accent/secondary/panel/line，fontFamily/monoFamily/fontSize/headingSize/lineWidth/radius/spacing。没有theme.palette或theme.surface。
+以下所有API都是参数d上的方法，必须写成d.clear()、d.text(...)、d.component(...)等；不存在同名的全局函数。基本API：clear(color可选)、text(text,x,y,{size,weight,color,align:'left'|'center'|'right'})、rect(x,y,w,h,{fill,stroke,width,radius})、circle(x,y,r,{fill,stroke,width})、line(x1,y1,x2,y2,{color,width})。text默认左对齐，居中标签必须显式align:'center'；text/paragraph的y是文字基线；weight必须是100..900数字（普通400，粗体700），不能传bold/normal字符串；size为8..200数字。
+paragraph(text,x,y,width,{size,lineHeight,maxLines,color,weight})自动测量换行，超过maxLines直接报错，不会截断。connector(x1,y1,x2,y2,{color,width})箭头；path(svgPath,{fill,stroke,width,bounds:{x,y,width,height}})路径。
+group({x,y,scale,rotate,opacity},()=>{...})：rotate是弧度，作用域结束恢复。camera({x,y,zoom},()=>{...})将世界(x,y)移到左上角。clip({x,y,width,height},()=>{...})矩形蒙版。
+image(assetId,x,y,w,h,{fit:'contain'|'cover'})只接受声明的项目图片ID。code(text,x,y,width,{size,maxLines})保留缩进。formula('文字',x,y,{size})或formula({fraction:{numerator:'a',denominator:'b'}},x,y,{size})或formula({base:'x',sup:'2',sub:'i'},x,y,{size})。
+chart('bar'|'line',[{label,value,color可选}],x,y,width,height,{progress,labelSize})基本数值图；数据要有依据，模拟数据明确标注。progress(t,start,duration)返回0..1。cue(id)返回本页实测start/end/text。
+d.component(name,props)调用已声明的FilmKit组件，组件render(d,t,props)与页面同一SDK。页面应直接复用组件，不重复提交或复制组件的实现；submit_scene.source必须是完整ES模块字符串。组件不能调用clear（每帧自动清屏，clear只允许在页面render根作用域使用），也不能在group/clip/camera中clear。组件应以props.x/y定位，或局部坐标配合group；sample是用于检查的完整参数。current.visuals.requiresAuthoring列出尚需主题绘图的页；acceptedKind=preset只表示旧模板可用，不表示你已生成主题画面，不能因此直接finish。
+流程：先submit_filmkit提交需要复用的主题组件，应用隔离检查并冻结；每页submit_scene声明filmKitId、components名称列表和assetIds，再request_preview取首/中/尾帧，通过后accept_scene接纳该headVersion。失败保留旧可用版本。只对出错的页提交修订。没有视觉模型检查，不声称视觉语义质检通过。`;
+export const animationGuide = `
+第四阶段逐句动画：本次每页必须提交actions动作声明，并在源代码中使用这些动作，不以猜测秒数或字幕片段长度替代语音锚点。current.visuals.scenes[].cues提供真实Cue ID及采样时间。每个动作格式：{id:'show-array',target:'array',label:'展示数组',kind:'reveal',enabled:true,from:{cueId:'实际ID',edge:'start',offsetFrames:0},to:{cueId:'实际ID',edge:'start',offsetFrames:12}}。
+kind只允许draw/reveal/highlight/move/count/camera/transition；每页最多64项，ID唯一；offsetFrames为-60..60整数，1帧=1/30秒。起止不能倒序或出本页，句首/尾都按实测样本转换成帧。只引用当前页面真实ID，不写虚构ID。初次生成每个关键句安排相应对象/数值/结论动作。
+d.action(id)返回{enabled,progress,started,active,complete,start,end,startFrame,endFrame}，使用当前帧绝对时间，允许随机拖动。d.cueStart(id,offsetFrames=0)、d.cueEnd(id,offsetFrames=0)、d.cueProgress(id,startOffsetFrames=0,endOffsetFrames=0)使用相同帧时钟。
+辅助：d.reveal(id,()=>绘制对象)渐显并保留；d.highlight(id,()=>绘制对象)本句高亮、其他时段变淡；d.move(id,{x,y},{x,y},()=>绘图)插值位移，回调必须用局部坐标，例如d.move('signal',{x:400,y:500},{x:900,y:500},()=>d.circle(0,0,20))，不能再加一遍全局位移；d.drawLine(id,x1,y1,x2,y2,options)描画连线；d.count(id,from,to)返回连续插值，整数显示用d.count(id,0,3,{integer:true})保证只在句尾到终值，不能Math.round造成提前到终值；d.focus(id,{x,y,zoom},{x,y,zoom},()=>绘图)镜头聚焦，x/y是世界左上角而不是中心，初始用{x:0,y:0,zoom:1}，同一对象只绘制一次；d.transition(id,()=>绘图)逐渐淡出。
+每帧都调用对应动作辅助，不依赖上一次状态；数值完成变化用to绑定该句句尾。FilmKit组件以props接收progress/数值，不在共享组件里直接引用页面动作ID或Cue ID，因为组件冻结检查没有页面时间轴。停用动作格式只保留id/target/label/kind/enabled:false，不保留from/to，代码须尊重enabled或使用上述绘图辅助。字幕分页时间不是词级精确时间，动画只依赖句级Cue。`;
+export const qualityDrawingGuide = `
+常规讲解页首帧保留可读标题，正文再按Cue出现，避免整页从完全透明开始。优先复用FilmKit组件，单页source建议控制在5000字符以内，不重复返回组件源码；保持讲解信息与逐句动作完整，不靠删减知识内容缩短输出。
+关键结论和规则文字在揭示后必须持续清晰可读；不要把整段重要文字包在d.highlight中，因为它会在句子结束后变淡。需要强调时，用d.action(id).active控制下划线、边框或颜色，正文保持高对比度。白板主题的secondary适合装饰线，不适合浅背景上的小字。教学编号应跨页采用同一种写法；编辑备注“待确认”留在工作台，不写进知识讲解画面。
+质检约定：业务文字字号至少24，避开字幕区域y>=940；淡入过渡之外保持可读对比度。不能用无意义装饰标签隐藏知识内容。明确有意的蒙版/装饰/叠加可用 d.element({id:'moon-mask',role:'content',allowClip:true,reason:'月相亮面需要在圆形示意范围内裁切'},()=>{...})；role只允许content/decoration，allowOverlap/allowClip是可选布尔值，启用豁免必须写具体reason，id是稳定英文标识。普通背景图形与标签不需要声明重叠豁免。模型提交的source只包含合法ES模块，不依赖DOM、网络或未列出的SDK方法。不要猜测d.theme的新属性。`;

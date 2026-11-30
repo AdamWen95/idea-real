@@ -1,0 +1,3 @@
+import type {DatabaseSync} from 'node:sqlite';
+// Fixture downgrade only: remove later additive tables before recreating an old DB.
+export function removeProductionTables(db:DatabaseSync){db.exec("DROP TABLE speech_responses;DROP TRIGGER IF EXISTS workflow_parallel_insert;DROP TRIGGER IF EXISTS workflow_parallel_update;DROP INDEX IF EXISTS workflow_one_video_running;CREATE UNIQUE INDEX IF NOT EXISTS workflow_single_running ON workflow_runs((1)) WHERE status='running';DROP TRIGGER IF EXISTS director_parallel_insert;DROP TRIGGER IF EXISTS director_parallel_update;DROP TABLE production_events;DROP TABLE production_attempts;DROP TABLE production_children;DROP TABLE page_quality_cache;DROP TABLE page_media_cache;DROP TABLE production_runs");}

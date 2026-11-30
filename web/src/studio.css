@@ -1,0 +1,244 @@
+.studio {
+  padding: 24px 26px 55px;
+}
+.studio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.studio-heading > div:first-child {
+  min-width: 0;
+}
+.studio-heading .project-title-input {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  padding: 3px 0;
+  background: transparent;
+  border-color: transparent;
+  width: 440px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.studio-heading p {
+  font-size: 11px;
+  color: #8e9ca9;
+  margin: 9px 0 0;
+}
+.studio-heading p span {
+  margin: 0 8px;
+}
+.toolbar {
+  display: flex;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.workflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border-top: 1px solid #2b3540;
+  border-bottom: 1px solid #2b3540;
+  padding: 14px;
+  margin-bottom: 24px;
+  font-size: 11px;
+  color: #8a98a5;
+}
+.workflow i {
+  color: #475562;
+  font-style: normal;
+}
+.workflow .done {
+  color: #e8b68e;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: 205px minmax(360px, 1fr) 280px;
+  gap: 18px;
+  align-items: start;
+}
+.panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #dde2e6;
+  font-size: 13px;
+  font-weight: 550;
+  min-height: 22px;
+  gap: 8px;
+}
+.panel-title .muted {
+  font-weight: 400;
+  font-size: 10px;
+}
+.panel-title.separated {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #2b3540;
+}
+.materials {
+  background: #161d25;
+  border: 1px solid #2b3540;
+  border-radius: 10px;
+  padding: 18px 15px;
+}
+.materials label:first-of-type {
+  margin-top: 18px;
+}
+.materials .full {
+  font-size: 12px;
+  padding: 9px;
+}
+.upload-box {
+  border: 1px dashed #4b5965;
+  border-radius: 8px;
+  text-align: center;
+  padding: 18px 8px;
+  margin: 14px 0 8px !important;
+  cursor: pointer;
+  color: #c7d1d9;
+  background: #1b252e;
+}
+.upload-box:hover {
+  border-color: #ddb28e;
+}
+.upload-box input {
+  display: none;
+}
+.asset-list details {
+  border-bottom: 1px solid #2c3741;
+  padding: 12px 0;
+  font-size: 11px;
+}
+.asset-list summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  color: #bdc8d2;
+  line-height: 1.7;
+}
+.asset-list summary span {
+  color: #c7a082;
+  margin-right: 8px;
+}
+.asset-list details p {
+  font-size: 11px;
+  line-height: 1.8;
+  max-height: 170px;
+  overflow: auto;
+  color: #9cabb7;
+  white-space: pre-wrap;
+}
+.asset-list details img {
+  width: 100%;
+  margin-top: 10px;
+}
+.stage {
+  min-width: 0;
+}
+.preview-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #a6b2bc;
+  margin: 0 0 11px;
+}
+.preview-label span + span {
+  font-size: 10px;
+  color: #7d8d9b;
+}
+.preview-frame {
+  aspect-ratio: 16/9;
+  background: #222d38;
+  border: 1px solid #3b4854;
+  overflow: hidden;
+  box-shadow: 0 10px 35px #0003;
+  border-radius: 6px;
+}
+.play-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 3px;
+}
+.icon-button {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.timecode {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #b6c2cb;
+}
+.play-controls input[type="range"] {
+  flex: 1;
+  min-width: 40px;
+  height: 3px;
+}
+.play-controls .check {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.scene-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 15px 2px 12px;
+  border-top: 1px solid #2b3540;
+  scrollbar-width: thin;
+  scrollbar-color: #52606b #1a232d;
+}
+.scene-thumb {
+  display: block;
+  flex: 0 0 126px;
+  width: 126px;
+  padding: 5px;
+  background: #1c252f;
+  border-color: #37444f;
+  border-radius: 7px;
+  text-align: left;
+  overflow: hidden;
+}
+.scene-thumb.selected {
+  border-color: #e8b68e;
+  background: #302d2b;
+}
+.thumb-canvas {
+  aspect-ratio: 16/9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.scene-thumb > span {
+  display: block;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 9px 2px 6px;
+  color: #bcc7d0;
+}
+.scene-thumb b {
+  font-size: 10px;
+  color: #e2b795;
+  font-weight: 500;
+}
+.scene-thumb small {
+  font-size: 9px;
+  margin: 0 2px;
+  color: #83929e;
+}
+.scene-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 5px 0 25px;
+}
+.scene-actions button {
+  font-size: 10px;
+  padding: 6px 9px;
+}

@@ -1,0 +1,11 @@
+.story-beats-editor { border-top: 1px solid var(--line, #dce5e1); margin-top: 20px; padding-top: 16px; }
+.story-beats-editor h3 { margin: 0 0 8px; }
+.story-beat { border: 1px solid var(--line, #dce5e1); border-radius: 12px; padding: 12px; margin: 12px 0; }
+.story-beat-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.story-beat-heading div { display: flex; gap: 4px; }
+.story-beat-heading button { padding: 4px 8px; min-height: 32px; }
+.story-beats-summary { margin: 12px 0; }
+.story-beats-summary ol { padding-left: 24px; }
+.story-beats-summary li { margin: 8px 0; }
+.story-beats-summary small { display: block; margin-top: 4px; opacity: .8; }
+.story-beats-summary span, .story-beats-summary small { overflow-wrap: anywhere; }

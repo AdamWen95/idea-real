@@ -1,0 +1,49 @@
+.error-banner,
+.notice-banner {
+  margin: 16px 26px 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 16px;
+}
+.error-banner,
+.error-box {
+  background: #39242a;
+  color: #ffc4be;
+  border: 1px solid #7d4b4b;
+}
+.notice-banner,
+.notice {
+  background: #2c302e;
+  color: #ddcbb8;
+  border: 1px solid #514c42;
+}
+.error-banner button,
+.notice-banner button {
+  padding: 3px 8px;
+  background: transparent;
+  color: inherit;
+  border-color: transparent;
+  flex-shrink: 0;
+}
+.notice,
+.error-box,
+.success-box {
+  padding: 14px 18px;
+  border-radius: 8px;
+  line-height: 1.7;
+  font-size: 12px;
+}
+.success-box {
+  background: #20352e;
+  color: #a8d5b9;
+  border: 1px solid #40614f;
+}
+.error-text {
+  color: #efaaa0;
+  font-size: 12px;
+  line-height: 1.7;
+}

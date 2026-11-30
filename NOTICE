@@ -1,0 +1,16 @@
+IdeaReel
+
+Project-owned source is licensed under the Apache License, Version 2.0.
+See LICENSE for the license text. Third-party materials retain their own
+copyrights and license terms; see THIRD_PARTY_NOTICES.md.
+
+Playwright source policy files
+Copyright (c) Microsoft Corporation
+
+The repository includes the upstream Playwright seccomp policy and a
+modified policy. Their provenance and modifications are described in
+sandbox/THIRD_PARTY_NOTICES.md. The upstream license and notice are
+retained in sandbox/licenses/Playwright-LICENSE.txt and
+sandbox/licenses/Playwright-NOTICE.txt.
+
+These notices are informational and do not modify any applicable license.

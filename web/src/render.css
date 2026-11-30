@@ -1,0 +1,14 @@
+.render-mode,
+.render-mode body,
+.render-mode #root {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f5f1e9;
+}
+.render-mode .scene-svg {
+  width: 1920px;
+  height: 1080px;
+}

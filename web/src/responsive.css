@@ -1,0 +1,108 @@
+@media (max-width: 1500px) {
+  .sidebar {
+    width: 168px;
+    padding: 26px 12px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .app-content {
+    margin-left: 168px;
+  }
+  .home {
+    padding: 42px 35px;
+  }
+  .home-hero {
+    gap: 30px;
+  }
+  .hero-art {
+    width: 250px;
+    height: 220px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 1100px) {
+  .hero-art {
+    display: none;
+  }
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sidebar {
+    width: 150px;
+  }
+  .app-content {
+    margin-left: 150px;
+  }
+  .settings-page {
+    padding: 28px;
+  }
+  .provider-grid {
+    gap: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .sidebar {
+    width: 66px;
+    padding: 20px 8px;
+  }
+  .brand > span:last-child,
+  .nav-label,
+  .sidebar-bottom,
+  nav button span + span {
+    display: none;
+  }
+  .brand-mark {
+    width: 40px;
+  }
+  nav {
+    margin-top: 30px;
+  }
+  nav button {
+    font-size: 0;
+    padding: 12px 6px;
+  }
+  nav button span {
+    font-size: 24px;
+    margin: 0;
+  }
+  .app-content {
+    margin-left: 66px;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .home {
+    padding: 30px 20px;
+  }
+  .home h1 {
+    font-size: 26px;
+  }
+  .lead {
+    font-size: 14px;
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+  .project-grid,
+  .provider-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-hero {
+    margin-bottom: 40px;
+  }
+  .settings-page {
+    padding: 24px 18px;
+  }
+  .settings-page h1 {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
